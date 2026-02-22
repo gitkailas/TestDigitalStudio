@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Panel — AIQ Digital Studio</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+
+    <script>
+        (function () {
+            var t = localStorage.getItem('aiq-ds-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+
+    <style>
+        body {
+            cursor: auto;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== LOGIN SECTION ========== -->
+    <div class="admin-login" id="loginSection">
+        <div class="login-card">
+            <div class="logo">AIQ Digital Studio</div>
+            <p class="subtitle">Admin Control Panel</p>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required
+                        autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary"
+                    style="width:100%; justify-content:center; margin-top:8px;">
+                    Sign In
+                </button>
+                <div class="login-error" id="loginError"></div>
+            </form>
+
+            <p style="margin-top: 24px; font-size: 0.8rem; color: var(--text-muted);">
+                <a href="../index.html" style="color: var(--accent-primary);">← Back to Website</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- ========== DASHBOARD ========== -->
+    <div class="admin-dashboard" id="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">AIQ Studio</div>
+
+            <div class="sidebar-label">Main</div>
+            <a class="sidebar-link active" data-panel="overview">
+                <span class="icon">📊</span>
+                <span>Overview</span>
+            </a>
+
+            <div class="sidebar-label">Content</div>
+            <a class="sidebar-link" data-panel="heroslides">
+                <span class="icon">🏞️</span>
+                <span>Hero Slides</span>
+            </a>
+            <a class="sidebar-link" data-panel="portfolio">
+                <span class="icon">🖼️</span>
+                <span>Portfolio</span>
+            </a>
+            <a class="sidebar-link" data-panel="galleries">
+                <span class="icon">📸</span>
+                <span>Galleries</span>
+            </a>
+            <a class="sidebar-link" data-panel="services">
+                <span class="icon">💼</span>
+                <span>Services</span>
+            </a>
+            <a class="sidebar-link" data-panel="testimonials">
+                <span class="icon">💬</span>
+                <span>Testimonials</span>
+            </a>
+            <a class="sidebar-link" data-panel="casestudies">
+                <span class="icon">📖</span>
+                <span>Case Studies</span>
+            </a>
+
+            <div class="sidebar-label">System</div>
+            <a class="sidebar-link" data-panel="settings">
+                <span class="icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+            <a class="sidebar-link" data-panel="exportimport">
+                <span class="icon">💾</span>
+                <span>Export/Import</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <button class="btn btn-outline"
+                    style="width:100%; justify-content:center; font-size:0.8rem; padding:10px;" onclick="adminLogout()">
+                    🚪 Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <!-- ===== OVERVIEW PANEL ===== -->
+            <div class="admin-panel active" id="panel-overview">
+                <div class="admin-header">
+                    <h2>Dashboard Overview</h2>
+                    <a href="../index.html" class="btn btn-outline" target="_blank"
+                        style="padding:8px 16px; font-size:0.8rem;">View Website →</a>
+                </div>
+
+                <div class="admin-stats">
+                    <div class="admin-stat-card">
+                        <div class="stat-icon">🖼️</div>
+                        <div class="stat-value" id="statPortfolio">0</div>
+                        <div class="stat-name">Portfolio Items</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon">📸</div>
+                        <div class="stat-value" id="statGallery">0</div>
+                        <div class="stat-name">Gallery Photos</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon">💼</div>
+                        <div class="stat-value" id="statServices">0</div>
+                        <div class="stat-name">Services</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-value" id="statTestimonials">0</div>
+                        <div class="stat-name">Testimonials</div>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="padding: 24px;">
+                    <h3 style="margin-bottom: 12px;">Quick Start Guide</h3>
+                    <p style="line-height: 1.8; font-size: 0.9rem;">
+                        Welcome to the AIQ Digital Studio admin panel. Here you can manage all content on your
+                        website:<br><br>
+                        📌 <strong>Portfolio</strong> — Add, edit, or remove portfolio showcase items<br>
+                        📌 <strong>Galleries</strong> — Manage photos in Candid, Portrait, Architectural, Landscape, and
+                        Abstract categories<br>
+                        📌 <strong>Services</strong> — Update your service offerings<br>
+                        📌 <strong>Testimonials</strong> — Manage client reviews and ratings<br>
+                        📌 <strong>Case Studies</strong> — Add behind-the-scenes stories<br>
+                        📌 <strong>Settings</strong> — Update studio name, tagline, contact info, and social links<br>
+                        📌 <strong>Export/Import</strong> — Backup and restore all your data as JSON<br><br>
+                        ⚡ All changes are saved in your browser's localStorage. Export your data regularly to keep a
+                        backup.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ===== HERO SLIDES PANEL ===== -->
+            <div class="admin-panel" id="panel-heroslides">
+                <div class="admin-header">
+                    <h2>Hero Slides <span style="font-size:0.75rem; color:var(--text-muted); font-weight:400;">(max
+                            5)</span></h2>
+                    <button class="btn btn-primary" id="addHeroSlideBtn" style="padding:10px 20px; font-size:0.85rem;"
+                        onclick="adminAddHeroSlide()">+ Add Slide</button>
+                </div>
+                <p style="margin-bottom: 16px; font-size: 0.85rem; color: var(--text-secondary);">
+                    Full-screen photos that slide on the homepage hero. Add up to 5 images — they crossfade every 5
+                    seconds.
+                </p>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Preview</th>
+                            <th>Alt Text</th>
+                            <th>Order</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="heroSlidesTable"></tbody>
+                </table>
+            </div>
+
+            <!-- ===== PORTFOLIO PANEL ===== -->
+            <div class="admin-panel" id="panel-portfolio">
+                <div class="admin-header">
+                    <h2>Portfolio Manager</h2>
+                    <button class="btn btn-primary" style="padding:10px 20px; font-size:0.85rem;"
+                        onclick="adminAddPortfolio()">+ Add Item</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Preview</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="portfolioTable"></tbody>
+                </table>
+            </div>
+
+            <!-- ===== GALLERIES PANEL ===== -->
+            <div class="admin-panel" id="panel-galleries">
+                <div class="admin-header">
+                    <h2>Gallery Manager</h2>
+                </div>
+                <div id="galleriesContainer"></div>
+            </div>
+
+            <!-- ===== SERVICES PANEL ===== -->
+            <div class="admin-panel" id="panel-services">
+                <div class="admin-header">
+                    <h2>Services Manager</h2>
+                    <button class="btn btn-primary" style="padding:10px 20px; font-size:0.85rem;"
+                        onclick="adminAddService()">+ Add Service</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Icon</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="servicesTable"></tbody>
+                </table>
+            </div>
+
+            <!-- ===== TESTIMONIALS PANEL ===== -->
+            <div class="admin-panel" id="panel-testimonials">
+                <div class="admin-header">
+                    <h2>Testimonials Manager</h2>
+                    <button class="btn btn-primary" style="padding:10px 20px; font-size:0.85rem;"
+                        onclick="adminAddTestimonial()">+ Add Testimonial</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Quote</th>
+                            <th>Stars</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="testimonialsTable"></tbody>
+                </table>
+            </div>
+
+            <!-- ===== CASE STUDIES PANEL ===== -->
+            <div class="admin-panel" id="panel-casestudies">
+                <div class="admin-header">
+                    <h2>Case Studies Manager</h2>
+                    <button class="btn btn-primary" style="padding:10px 20px; font-size:0.85rem;"
+                        onclick="adminAddCaseStudy()">+ Add Case Study</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Title</th>
+                            <th>Challenge</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="caseStudiesTable"></tbody>
+                </table>
+            </div>
+
+            <!-- ===== SETTINGS PANEL ===== -->
+            <div class="admin-panel" id="panel-settings">
+                <div class="admin-header">
+                    <h2>Site Settings</h2>
+                </div>
+                <form class="settings-form" id="settingsForm">
+                    <!-- Dynamically populated by admin.js -->
+                </form>
+            </div>
+
+            <!-- ===== EXPORT/IMPORT PANEL ===== -->
+            <div class="admin-panel" id="panel-exportimport">
+                <div class="admin-header">
+                    <h2>Export / Import Data</h2>
+                </div>
+
+                <div class="export-import-section">
+                    <div class="export-import-card">
+                        <h3>📥 Export Data</h3>
+                        <p>Download all your website content and settings as a JSON file for backup.</p>
+                        <button class="btn btn-primary" onclick="adminExportData()">Download JSON</button>
+                    </div>
+                    <div class="export-import-card">
+                        <h3>📤 Import Data</h3>
+                        <p>Restore content from a previously exported JSON backup file.</p>
+                        <button class="btn btn-outline" onclick="adminImportData()">Choose File</button>
+                    </div>
+                </div>
+
+                <div class="export-import-card" style="margin-top: 24px; border-color: rgba(255, 107, 107, 0.3);">
+                    <h3 style="color: #ff6b6b;">⚠️ Reset to Defaults</h3>
+                    <p>This will erase all customizations and restore the original demo content.</p>
+                    <button class="btn btn-outline" style="border-color: #ff6b6b; color: #ff6b6b;"
+                        onclick="adminResetData()">Reset All Data</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ========== MODAL ========== -->
+    <div class="admin-modal" id="adminModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button id="modalClose" style="font-size:1.5rem; color:var(--text-muted); padding:4px;">&times;</button>
+            </div>
+            <div id="modalBody">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/admin.js"></script>
+</body>
+
+</html>

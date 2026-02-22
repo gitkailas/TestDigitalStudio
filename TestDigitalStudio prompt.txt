@@ -1,0 +1,46 @@
+Create a most modern, visually stunning and user friendly website with unique UI/UX features for a Digital Studio.
+
+Studio name: AIQ Digital Studio.
+
+The website should be able to switch to light, dark and colorful theme, clean and simple, and should look very aesthetic. Provide a minimalist tagline with bold typography.
+
+The website should be a Photocentric, with lots of photos in its interface with different styles, animation and UI/UX designs. Below are the ideas in my mind:
+
+Full-screen video loop or animated 3D visuals showcasing your studio’s work.
+Interactive portfolio grid with parallax hover animations, showcasing digital art projects in a futuristic glass morphism style.
+Dark mode landing page with neon gradient accents and smooth scroll-triggered animations.
+Case studies with storytelling elements (problem → process → solution).
+Smooth transitions, hover states, and scroll-triggered animations.
+Interactive cursor effects (e.g., morphing shapes when hovering).
+'Quick view' previews when hovering over menu items.
+Neon accents, gradients, or glass morphism for a futuristic vibe.
+Video testimonials or animated quotes.
+
+Services offered by the company: Wedding Photography and Videography, Pre-wedding Photography and Videography, Normal Photoshoot and Video shoot (indoor and outdoor), and Product Photoshoot. These are the services as of now. More services can be added or removed in future.
+
+The website should also contain sections for Candid Photos, Portrait Photos, Architectural photos, Landscape Photos and Abstract Photos.
+
+There should be two interfaces for the website. One for the client view and another for the Admin control panel.
+
+The admin should have a login page with username: admin and password: Admin!@2026
+
+The admin must be able to upload, change and delete photos and videos in the website and also customizable optiions.
+
+I am planning to host this website in github pages. So suggest me the maximum amount of space which can be freely utilized for photos and videos.
+
+-----------------------------------------------------------------------
+
+Great! Its working! But I found the below issue:
+In the admin panel settings, some text is overlayed and not able to read. Please fix this.
+
+----------------------------------------------------------------------
+I want to edit the opening page of the site in such a way that it should display full screen photos (maximux 5 photos can be added from the admin panel), sliding one by one with 5 seconds gap with a smooth animation. The text and other stuff should be visible while scrolling down.
+
+-----------------------------------------------------------------------
+
+I want to make these updates to our website:
+
+Host the website in GitHub pages in my profile: https://github.com/gitkailas
+
+
+-------------------------------------------------------------------------

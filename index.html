@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="AIQ Digital Studio — Premium photography and videography services. Wedding, pre-wedding, portraits, and product photography crafted with cinematic artistry.">
+  <meta name="keywords" content="photography, videography, wedding photography, product photography, digital studio">
+  <title>AIQ Digital Studio — Where Vision Meets Light</title>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📷</text></svg>">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+
+  <!-- Inline critical theme to prevent flash -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('aiq-ds-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <style>
+    /* Extra inline styles for feature tags */
+    .service-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .feature-tag {
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      margin: 0;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .stats-bar {
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Loading Screen -->
+  <div class="loader" id="loader">
+    <div class="loader-text">AIQ Digital Studio</div>
+    <div class="loader-bar">
+      <div class="loader-bar-inner"></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor"></div>
+  <div class="cursor-dot"></div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container flex-between">
+      <a href="#" class="nav-logo"><span data-setting="studioName">AIQ Digital Studio</span></a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#portfolio" class="nav-link">
+          Portfolio
+          <div class="quick-preview">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=300&q=70" alt="Portfolio Preview">
+            <p>Explore our finest photography and videography work</p>
+          </div>
+        </a>
+        <a href="#services" class="nav-link">
+          Services
+          <div class="quick-preview">
+            <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=300&q=70" alt="Services Preview">
+            <p>Wedding, Pre-Wedding, Photoshoots & Product Photography</p>
+          </div>
+        </a>
+        <a href="#gallery" class="nav-link">
+          Gallery
+          <div class="quick-preview">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&q=70" alt="Gallery Preview">
+            <p>Candid, Portrait, Architectural, Landscape & Abstract</p>
+          </div>
+        </a>
+        <a href="#stories" class="nav-link">Stories</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="theme-switcher">
+          <button class="theme-btn active" data-theme="dark" title="Dark Mode">🌙</button>
+          <button class="theme-btn" data-theme="light" title="Light Mode">☀️</button>
+          <button class="theme-btn" data-theme="colorful" title="Colorful Mode">🌈</button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-slideshow" id="heroSlideshow">
+      <!-- Slides injected by app.js -->
+      <div class="hero-gradient-bg"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge animate-on-scroll">
+        <span class="dot"></span>
+        <span>Premium Photography Studio</span>
+      </div>
+
+      <h1 class="animate-on-scroll">
+        <span data-setting="tagline">Where Vision<br>Meets Light</span>
+      </h1>
+
+      <p class="hero-tagline animate-on-scroll" data-setting="heroSubtext">
+        We craft cinematic stories through the lens — capturing moments that become timeless art.
+      </p>
+
+      <div class="hero-cta animate-on-scroll">
+        <a href="#portfolio" class="btn btn-primary magnetic">View Our Work</a>
+        <a href="#contact" class="btn btn-outline magnetic">Book a Session</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ========== STATS BAR ========== -->
+  <div class="stats-bar animate-on-scroll">
+    <div class="stat-item">
+      <div class="stat-number counter" data-count="500">0</div>
+      <div class="stat-label">Projects Done</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number counter" data-count="350">0</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number counter" data-count="8">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number counter" data-count="25">0</div>
+      <div class="stat-label">Awards Won</div>
+    </div>
+  </div>
+
+  <!-- ========== PORTFOLIO SECTION ========== -->
+  <section class="section" id="portfolio">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="label">Our Work</span>
+        <h2>Selected <span class="text-gradient">Portfolio</span></h2>
+        <p>Each project is a unique visual journey — crafted with passion, precision, and creative storytelling.</p>
+      </div>
+
+      <div class="portfolio-filters animate-on-scroll">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="wedding">Wedding</button>
+        <button class="filter-btn" data-filter="pre-wedding">Pre-Wedding</button>
+        <button class="filter-btn" data-filter="photoshoot">Photoshoot</button>
+        <button class="filter-btn" data-filter="product">Product</button>
+      </div>
+
+      <div class="portfolio-grid stagger-children">
+        <!-- Dynamically populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES SECTION ========== -->
+  <section class="section" id="services" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="label">What We Do</span>
+        <h2>Our <span class="text-gradient">Services</span></h2>
+        <p>From love stories to brand stories — we bring your vision to life through the art of visual storytelling.</p>
+      </div>
+
+      <div class="services-grid stagger-children">
+        <!-- Dynamically populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY SECTION ========== -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="label">Photo Collections</span>
+        <h2>Browse Our <span class="text-gradient">Gallery</span></h2>
+        <p>Explore our curated collections across diverse photography styles and genres.</p>
+      </div>
+
+      <div class="gallery-tabs animate-on-scroll">
+        <button class="gallery-tab active" data-category="candid">Candid</button>
+        <button class="gallery-tab" data-category="portrait">Portrait</button>
+        <button class="gallery-tab" data-category="architectural">Architectural</button>
+        <button class="gallery-tab" data-category="landscape">Landscape</button>
+        <button class="gallery-tab" data-category="abstract">Abstract</button>
+      </div>
+
+      <div class="gallery-grid-container">
+        <!-- Dynamically populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CASE STUDIES ========== -->
+  <section class="section" id="stories" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="label">Behind the Scenes</span>
+        <h2>Our <span class="text-gradient">Stories</span></h2>
+        <p>Every project has a story. Here's a look at how we bring creative visions to reality.</p>
+      </div>
+
+      <div class="case-studies-grid">
+        <!-- Dynamically populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="label">Client Love</span>
+        <h2>What They <span class="text-gradient">Say</span></h2>
+        <p>Our greatest reward is the happiness of our clients.</p>
+      </div>
+
+      <div class="testimonials-wrapper glass animate-on-scroll">
+        <div class="testimonials-track">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+      <div class="testimonial-dots">
+        <!-- Dynamically populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section class="section" id="contact" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="label">Get in Touch</span>
+        <h2>Let's <span class="text-gradient">Create</span> Together</h2>
+        <p>Have a project in mind? We'd love to hear about it.</p>
+      </div>
+
+      <div class="contact-grid">
+        <form class="contact-form animate-on-scroll" id="contactForm">
+          <div class="form-group">
+            <input type="text" name="name" placeholder=" " required id="contactName">
+            <label for="contactName">Your Name</label>
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" placeholder=" " required id="contactEmail">
+            <label for="contactEmail">Email Address</label>
+          </div>
+          <div class="form-group">
+            <input type="tel" name="phone" placeholder=" " id="contactPhone">
+            <label for="contactPhone">Phone Number</label>
+          </div>
+          <div class="form-group">
+            <textarea name="message" placeholder=" " required id="contactMessage"></textarea>
+            <label for="contactMessage">Tell us about your project</label>
+          </div>
+          <button type="submit" class="btn btn-primary magnetic" id="submitBtn">
+            Send Message
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="contact-info animate-on-scroll from-right">
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <h4>Email Us</h4>
+              <p data-setting="email">hello@aiqdigitalstudio.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <h4>Call Us</h4>
+              <p data-setting="phone">+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <h4>Visit Us</h4>
+              <p data-setting="address">Creative Hub, Film City Road, Mumbai, India</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 10AM – 7PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3><span>AIQ Digital Studio</span></h3>
+          <p>Crafting visual stories that resonate, inspire, and endure. Every frame we capture is a piece of art.</p>
+          <div class="footer-social">
+            <a href="#" data-setting="instagram" aria-label="Instagram">📷</a>
+            <a href="#" data-setting="youtube" aria-label="YouTube">▶️</a>
+            <a href="#" data-setting="facebook" aria-label="Facebook">👤</a>
+            <a href="#" data-setting="whatsapp" aria-label="WhatsApp">💬</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#stories">Stories</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Services</h4>
+          <a href="#services">Wedding Photography</a>
+          <a href="#services">Pre-Wedding Shoots</a>
+          <a href="#services">Indoor/Outdoor Shoots</a>
+          <a href="#services">Product Photography</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Gallery</h4>
+          <a href="#gallery">Candid Photos</a>
+          <a href="#gallery">Portrait Photos</a>
+          <a href="#gallery">Architectural</a>
+          <a href="#gallery">Landscape</a>
+          <a href="#gallery">Abstract</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 AIQ Digital Studio. All rights reserved.</p>
+        <p>Crafted with ❤️ by AIQ</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" aria-label="Close">✕</button>
+    <button class="lightbox-nav lightbox-prev" aria-label="Previous">‹</button>
+    <img src="" alt="Lightbox Image">
+    <button class="lightbox-nav lightbox-next" aria-label="Next">›</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/cursor.js"></script>
+</body>
+
+</html>
